@@ -109,6 +109,13 @@ def test_url_pattern_milliseconds_zero_padded():
     assert s.now == 'fd_20190419_000000_004.fts'
 
 
+def test_filelist_raises_for_unknown_scheme():
+    s = Scraper(format='sftp://example.com/data/{{year:4d}}/{{month:2d}}/file.fits')
+    timerange = TimeRange('2020-01-01', '2020-01-02')
+    with pytest.raises(ValueError, match="The provided pattern should either be"):
+        s.filelist(timerange)
+
+
 def test_files_range_same_directory_local():
     s = Scraper(format='/'.join([rootdir.as_uri(),
                           'EIT_header', 'efz{{year:4d}}{{month:2d}}{{day:2d}}.{{hour:2d}}{{minute:2d}}{{second:2d}}_s.header']))

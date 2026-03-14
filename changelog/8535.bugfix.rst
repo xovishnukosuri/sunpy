@@ -1,0 +1,1 @@
+Fix `~sunpy.net.Scraper.filelist` to raise a `ValueError` instead of silently returning the error object when the URL scheme is not supported.

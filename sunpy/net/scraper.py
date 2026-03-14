@@ -215,7 +215,7 @@ class Scraper:
         elif urlsplit(directories[0]).scheme in ["http", "https"]:
             return self._httpfilelist(timerange)
         else:
-            return ValueError("The provided pattern should either be an FTP or a local file-path, or an HTTP address.")
+            raise ValueError("The provided pattern should either be an FTP or a local file-path, or an HTTP address.")
 
     def _ftpfilelist(self, timerange):
         """
